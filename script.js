@@ -48,3 +48,8 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
     revealObserver.observe(element);
   });
 }
+
+const pdfButton = document.getElementById("download-pdf");
+if (pdfButton) {
+  pdfButton.addEventListener("click", () => window.print());
+}
