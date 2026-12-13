@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1e9">
+<meta name="description" content="Duygu Kaynak'ın sosyal hizmet, çocukluk, gönüllülük ve sanat üzerine notları.">
+<title>Blog | Duygu Kaynak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f1e9;--deep:#eee6da;--ink:#302b27;--muted:#756d63;--accent:#9b5b49;--dark:#744235;--line:#ddd2c5;--white:#fffdf9;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.75;background-image:radial-gradient(rgba(116,66,53,.035) .6px,transparent .6px);background-size:7px 7px}
+a{color:inherit}.top{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(6%,calc((100% - 1120px)/2))}.brand{text-decoration:none;display:flex;align-items:center;gap:11px;font-size:14px;font-weight:600;letter-spacing:.03em}.mark{width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;color:var(--accent);font:italic 20px var(--serif)}.back{font-size:11px;text-decoration:none;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px}.back:hover{color:var(--accent)}
+main{max-width:1050px;margin:auto;padding:80px 28px 100px}.intro{text-align:center;padding:15px 0 65px}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}.intro h1{font:500 clamp(48px,8vw,78px)/1.08 var(--serif);letter-spacing:-.045em;margin:18px 0}.intro h1 em{color:var(--accent);font-weight:500}.intro p{max-width:570px;margin:auto;color:var(--muted);font-size:14px}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 34px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 14px;border-radius:30px;font:600 10px var(--sans);cursor:pointer}.filter.active,.filter:hover{background:var(--dark);border-color:var(--dark);color:white}
+.feature{display:grid;grid-template-columns:1fr 1fr;background:var(--deep);border:1px solid var(--line);margin-bottom:20px;min-height:300px}.feature-art{display:grid;place-items:center;min-height:280px;background:linear-gradient(145deg,#e8d9cb,#d5bcae);position:relative;overflow:hidden}.feature-art:before,.feature-art:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #9b5b4960;border-radius:50%}.feature-art:after{width:175px;height:175px}.flower{z-index:1;font-size:72px;color:var(--accent)}.feature-copy{padding:38px;display:flex;flex-direction:column;justify-content:center}.meta{font-size:9px;letter-spacing:.15em;color:var(--accent);font-weight:700;text-transform:uppercase}.feature h2{font:500 32px/1.2 var(--serif);margin:15px 0}.feature p,.post p{font-size:12px;color:var(--muted);line-height:1.9}.read{margin-top:13px;text-decoration:none;color:var(--dark);font-size:11px;font-weight:700;align-self:flex-start;border-bottom:1px solid #b98b7b;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.post{background:var(--white);border:1px solid var(--line);padding:28px;min-height:220px;display:flex;flex-direction:column}.post h3{font:500 25px/1.25 var(--serif);margin:13px 0 5px}.post p{margin:5px 0 18px}.post .read{margin-top:auto}.post[hidden]{display:none}
+.note{margin-top:65px;padding:28px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.note p{font:italic 19px var(--serif);color:var(--dark);margin:0}.footer{max-width:1050px;margin:auto;border-top:1px solid var(--line);padding:24px 28px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px}.footer a{text-decoration:none}
+@media(max-width:650px){main{padding:55px 20px 75px}.intro{padding-bottom:45px}.feature{grid-template-columns:1fr}.feature-art{min-height:190px}.feature-copy{padding:27px}.grid{grid-template-columns:1fr}.post{min-height:190px}.top{padding:0 20px}.footer{padding:22px 20px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">D</span><span>Duygu Kaynak</span></a><a class="back" href="index.html">← Portfolyoya dön</a></header>
+<main>
+<section class="intro"><div class="eyebrow">DÜŞÜNCELER · NOTLAR · KEŞİFLER</div><h1>Biraz <em>yazı,</em><br>biraz düşünce.</h1><p>Öğrendiklerim, merak ettiklerim ve bana yeni sorular düşündüren konular üzerine kişisel notlarım. Burası zamanla yeni yazılarla büyüyecek.</p></section>
+<div class="filters" aria-label="Yazı kategorileri">
+<button class="filter active" data-filter="all">Tüm yazılar</button>
+<button class="filter" data-filter="sosyal">Sosyal hizmet</button>
+<button class="filter" data-filter="cocuk">Çocukluk ve oyun</button>
+<button class="filter" data-filter="sanat">Sanat ve tiyatro</button>
+<button class="filter" data-filter="gunluk">Kişisel notlar</button>
+</div>
+<article class="feature post" data-category="sosyal">
+<div class="feature-art" aria-hidden="true"><span class="flower">✿</span></div>
+<div class="feature-copy"><div class="meta">BAŞLANGIÇ NOTU · SOSYAL HİZMET</div><h2>Öğrenmek, bazen doğru soruyu aramaktır.</h2><p>Sosyal hizmet alanında öğrenme yolculuğuma eşlik eden sorular, okumalar ve zaman içinde şekillenen düşünceler için bu blogu bir not defteri gibi kullanacağım.</p><a class="read" href="mailto:?subject=Blog%20yazisi%20hakkinda">Bir düşünce paylaş ↗</a></div>
+</article>
+<section class="grid" aria-label="Yazılar">
+<article class="post" data-category="cocuk"><div class="meta">ÇOCUKLUK VE OYUN · NOT</div><h3>Oyunun çocuk dünyasındaki yeri</h3><p>Oyun, çocukların dünyayı keşfetme ve kendilerini ifade etme biçimlerinden biri. Bu konu üzerine öğrendiklerimi burada biriktireceğim.</p><a class="read" href="mailto:?subject=Oyunun%20cocuk%20dunyasindaki%20yeri">Bu yazı hakkında düşün ↗</a></article>
+<article class="post" data-category="sanat"><div class="meta">SANAT VE TİYATRO · NOT</div><h3>Sahnede anlatılan insan hikâyeleri</h3><p>Tiyatro, farklı hayatlara ve bakış açılarına yaklaşmak için güçlü bir anlatım alanı. İzlediklerim ve düşündüklerim bu başlıkta buluşacak.</p><a class="read" href="mailto:?subject=Sahnede%20anlatilan%20insan%20hikayeleri">Bu yazı hakkında düşün ↗</a></article>
+<article class="post" data-category="sosyal"><div class="meta">SOSYAL HİZMET · OKUMA NOTU</div><h3>Dayanışma ve sosyal destek üzerine</h3><p>Bireylerin yaşamını çevreleyen sosyal ilişkiler, destek ağları ve toplumsal koşullar üzerine derslerden ve okumalarımdan notlar.</p><a class="read" href="mailto:?subject=Dayanisma%20ve%20sosyal%20destek">Bu yazı hakkında düşün ↗</a></article>
+<article class="post" data-category="gunluk"><div class="meta">KİŞİSEL NOTLAR · YOLCULUK</div><h3>Öğrencilikten küçük notlar</h3><p>Yeni şeyler öğrenirken aklımda kalanlar, karşılaştığım sorular ve zamanla değişen fikirlerim için küçük bir alan.</p><a class="read" href="mailto:?subject=Ogrencilikten%20kucuk%20notlar">Bu yazı hakkında düşün ↗</a></article>
+</section>
+<div class="note"><p>“Her yeni fikir, peşinden başka bir soru getirir.”</p></div>
+</main>
+<footer class="footer"><span>© <span id="year"></span> Duygu Kaynak</span><a href="index.html">Ana sayfaya dön ↑</a></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ const filter=button.dataset.filter;
+ document.querySelectorAll('.post[data-category]').forEach(post=>post.hidden=filter!=='all'&&post.dataset.category!==filter);
+}));
+</script>
+</body>
+</html>
