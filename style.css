@@ -48,3 +48,15 @@ body{background-image:radial-gradient(rgba(116,66,53,.035) .6px,transparent .6px
 .button-pdf{border-radius:0}
 @media(max-width:850px){.hero{min-height:620px}.portrait-frame{width:min(100%,310px)}.portrait-placeholder{height:330px}}
 @media(max-width:620px){.hero{padding-top:60px}.portrait-frame{width:min(82%,300px);margin:28px auto 8px}.portrait-placeholder{height:310px}.hero-art{display:none}}
+
+
+/* Floral editorial portrait alternative */
+.floral-frame{transform:rotate(0deg);padding:13px 13px 42px}
+.floral-placeholder{background:linear-gradient(145deg,#f1e8df 0%,#e7d6cb 52%,#d8c1b2 100%);gap:18px}
+.floral-placeholder:before,.floral-placeholder:after{border-color:rgba(116,66,53,.20)}
+.floral-placeholder .portrait-monogram{font-size:clamp(76px,10vw,112px);color:#744235}
+.flower{position:relative;z-index:1;color:#985f68;line-height:1}
+.flower-top{font-size:46px;transform:rotate(-12deg)}
+.flower-bottom{font-size:42px;filter:saturate(.72)}
+.floral-placeholder .portrait-label{margin-top:4px;letter-spacing:.16em}
+@media(max-width:620px){.floral-frame{width:min(82%,300px)}}
