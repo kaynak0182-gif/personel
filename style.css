@@ -60,3 +60,17 @@ body{background-image:radial-gradient(rgba(116,66,53,.035) .6px,transparent .6px
 .flower-bottom{font-size:42px;filter:saturate(.72)}
 .floral-placeholder .portrait-label{margin-top:4px;letter-spacing:.16em}
 @media(max-width:620px){.floral-frame{width:min(82%,300px)}}
+
+
+/* Mobile: bring the floral card into the first screen flow */
+@media(max-width:620px){
+  .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-bottom:76px}
+  .hero-copy{display:contents}
+  .hero .eyebrow{order:1}
+  .hero h1{order:2}
+  .hero-lead{order:3}
+  .hero .portrait-frame{order:4;display:block;width:min(82%,300px);margin:28px auto 30px}
+  .hero .portrait-placeholder{height:290px}
+  .hero .hero-actions{order:5;margin-top:8px;gap:18px}
+  .hero .scroll-cue{order:6;position:static;margin-top:30px}
+}
