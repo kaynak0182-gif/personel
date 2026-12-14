@@ -91,24 +91,34 @@ function drawRace(){
  raceCtx.fillStyle='#e5d8a8';raceCtx.fillRect(20,0,4,h);raceCtx.fillRect(296,0,4,h);
  raceCtx.strokeStyle='#8e86a8';raceCtx.lineWidth=3;raceCtx.setLineDash([24,20]);
  raceCtx.lineDashOffset=-raceRoadOffset;raceCtx.beginPath();raceCtx.moveTo(106,0);raceCtx.lineTo(106,h);raceCtx.moveTo(214,0);raceCtx.lineTo(214,h);raceCtx.stroke();raceCtx.setLineDash([]);
- raceCtx.fillStyle='#ffd166';raceCtx.font='bold 13px Nunito';raceCtx.textAlign='left';raceCtx.fillText('🪙 '+raceScore,12,22);raceCtx.fillStyle='#fff';raceCtx.textAlign='right';raceCtx.fillText((raceMagnet?'🧲 '+Math.ceil(raceMagnet/60)+'s ':'')+(raceShield?'🛡️':'') ,308,22);
+ raceCtx.fillStyle='#ffd166';raceCtx.font='bold 13px Nunito';raceCtx.textAlign='left';raceCtx.fillText('🪙 '+raceScore,12,22);
+ raceCtx.fillStyle='#fff';raceCtx.textAlign='right';raceCtx.fillText((raceMagnet?'🧲 '+Math.ceil(raceMagnet/60)+'s ':'')+(raceShield?'🛡️':''),308,22);
  raceDrops.forEach(o=>{raceCtx.fillStyle='#ffd166';raceCtx.beginPath();raceCtx.arc(raceLaneX[o.lane],o.y,11,0,Math.PI*2);raceCtx.fill();raceCtx.strokeStyle='#fff0a6';raceCtx.lineWidth=3;raceCtx.stroke();raceCtx.fillStyle='#9c6419';raceCtx.font='bold 13px Nunito';raceCtx.textAlign='center';raceCtx.fillText('$',raceLaneX[o.lane],o.y+5)});
- raceCtx.font='34px serif';raceCtx.textAlign='center';raceCtx.fillText('🏎️',raceLaneX[raceLane],390);
+ raceObstacles.forEach(o=>{raceCtx.font='29px serif';raceCtx.textAlign='center';raceCtx.fillText(o.kind,raceLaneX[o.lane],o.y)});
+ racePowerups.forEach(o=>{raceCtx.font='25px serif';raceCtx.textAlign='center';raceCtx.fillText(o.kind,raceLaneX[o.lane],o.y)});
+ raceCtx.font='34px serif';raceCtx.textAlign='center';
+ if(raceShield){raceCtx.strokeStyle='#7bdff2';raceCtx.lineWidth=4;raceCtx.beginPath();raceCtx.arc(raceLaneX[raceLane],390,23,0,Math.PI*2);raceCtx.stroke()}
+ raceCtx.fillText(raceModel,raceLaneX[raceLane],390);raceCtx.fillStyle=raceColor;raceCtx.fillRect(raceLaneX[raceLane]-14,410,28,5);
 }
 function raceTick(){
  if(!raceRunning)return;
- raceFrame++;raceRoadOffset=(raceRoadOffset+ (difficulty()==='easy'?3:difficulty()==='hard'?7:5))%44;
+ raceFrame++;raceRoadOffset=(raceRoadOffset+(difficulty()==='easy'?3:difficulty()==='hard'?7:5))%44;
  const spawnRate=difficulty()==='easy'?43:difficulty()==='hard'?23:32;
  if(raceFrame%spawnRate===0)raceDrops.push({lane:Math.floor(Math.random()*3),y:-15,speed:(difficulty()==='easy'?2.5:difficulty()==='hard'?5.2:3.7)+Math.random()*1.1});
- raceDrops.forEach(o=>o.y+=o.speed);
- const remaining=[];
- raceDrops.forEach(o=>{if(o.y>=365&&o.y<=415&&o.lane===raceLane){raceScore++;return}if(o.y<455)remaining.push(o)});
- raceDrops=remaining;
+ const obstacleRate=difficulty()==='easy'?105:difficulty()==='hard'?58:78;
+ if(raceFrame%obstacleRate===0)raceObstacles.push({lane:Math.floor(Math.random()*3),y:-25,kind:Math.random()<.5?'🚧':'🚗',speed:difficulty()==='hard'?5:3.8});
+ if(raceFrame%360===0)racePowerups.push({lane:Math.floor(Math.random()*3),y:-20,kind:Math.random()<.5?'🧲':'🛡️',speed:3.2});
+ raceDrops.forEach(o=>o.y+=o.speed);raceObstacles.forEach(o=>o.y+=o.speed);racePowerups.forEach(o=>o.y+=o.speed);
+ if(raceMagnet>0){raceMagnet--;raceDrops.forEach(o=>{if(Math.abs(o.y-390)<115)o.lane=raceLane})}
+ if(raceShield>0)raceShield--;
+ raceDrops=raceDrops.filter(o=>{if(o.y>=365&&o.y<=415&&o.lane===raceLane){raceScore++;return false}return o.y<455});
+ racePowerups=racePowerups.filter(o=>{if(o.y>=365&&o.y<=415&&o.lane===raceLane){if(o.kind==='🧲')raceMagnet=480;else raceShield=600;return false}return o.y<455});
+ const hit=raceObstacles.some(o=>o.y>=365&&o.y<=415&&o.lane===raceLane);
+ raceObstacles=raceObstacles.filter(o=>o.y<455);
+ if(hit){if(raceShield)raceShield=0;else{endRace('Bir engele çarptın!');return}}
  const seconds=Math.max(0,60-Math.floor(raceFrame/60));
  document.getElementById('race-status').textContent='Altın: '+raceScore+' · Süre: '+seconds+' sn · En iyi: '+raceBest;
- drawRace();
- if(raceFrame>=3600){endRace();return}
- raceAnim=requestAnimationFrame(raceTick);
+ drawRace();if(raceFrame>=3600){endRace();return}raceAnim=requestAnimationFrame(raceTick);
 }
 function endRace(reason='Süre doldu!'){
  raceRunning=false;cancelAnimationFrame(raceAnim);raceBest=Math.max(raceBest,raceScore);localStorage.setItem('miniGameRaceBest',raceBest);
@@ -120,7 +130,8 @@ function startRace(){cancelAnimationFrame(raceAnim);raceLane=1;raceDrops=[];race
 function moveRace(d){if(raceRunning){raceLane=Math.max(0,Math.min(2,raceLane+d));drawRace()}}
 document.getElementById('race-left').addEventListener('click',()=>moveRace(-1));
 document.getElementById('race-right').addEventListener('click',()=>moveRace(1));
-document.getElementById('race-start').addEventListener('click',startRace);\ndocument.getElementById('race-color').value=raceColor;document.getElementById('race-model').value=raceModel;document.getElementById('race-color').addEventListener('change',e=>{raceColor=e.target.value;localStorage.setItem('miniGameRaceColor',raceColor);drawRace()});document.getElementById('race-model').addEventListener('change',e=>{raceModel=e.target.value;localStorage.setItem('miniGameRaceModel',raceModel);drawRace()});
+document.getElementById('race-start').addEventListener('click',startRace);
+document.getElementById('race-color').value=raceColor;document.getElementById('race-model').value=raceModel;document.getElementById('race-color').addEventListener('change',e=>{raceColor=e.target.value;localStorage.setItem('miniGameRaceColor',raceColor);drawRace()});document.getElementById('race-model').addEventListener('change',e=>{raceModel=e.target.value;localStorage.setItem('miniGameRaceModel',raceModel);drawRace()});
 document.addEventListener('keydown',e=>{if(document.getElementById('race').classList.contains('active')){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!raceKeys[e.key])moveRace(e.key==='ArrowLeft'?-1:1);raceKeys[e.key]=true}}});
 document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')raceKeys[e.key]=false});
 raceCanvas.addEventListener('pointerdown',e=>{if(!raceRunning)return;const rect=raceCanvas.getBoundingClientRect();const x=(e.clientX-rect.left)*raceCanvas.width/rect.width;raceLane=x<raceCanvas.width/3?0:x>raceCanvas.width*2/3?2:1;drawRace()});
