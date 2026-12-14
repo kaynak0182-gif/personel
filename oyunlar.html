@@ -24,7 +24,7 @@ footer{text-align:center;color:#9289b2;font-size:12px;padding:20px}
 .progress-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}.reward-actions{display:flex;gap:9px;flex-wrap:wrap}
 .reward-btn{border:0;border-radius:12px;padding:11px 14px;font:900 13px Nunito;cursor:pointer;background:var(--yellow);color:#2b2141}.reward-btn.secondary{background:#7bdff2}.reward-btn:disabled{opacity:.45;cursor:not-allowed}
 .difficulty-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 24px;color:var(--muted);font-size:13px;font-weight:800}.difficulty-bar select{background:#211d3d;color:white;border:1px solid #655b82;border-radius:11px;padding:10px 14px;font:800 13px Nunito}
-.reward-note{color:var(--green);font-weight:900;min-height:22px;margin-top:10px}@media(max-width:600px){.progress-wrap{padding:15px}.progress-bottom{align-items:flex-start;flex-direction:column}}</style>
+.reward-note{color:var(--green);font-weight:900;min-height:22px;margin-top:10px}.race-garage{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:14px auto}.race-garage label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;font-weight:800}.race-garage select{background:#17142d;color:white;border:1px solid #655b82;border-radius:10px;padding:8px;font:800 13px Nunito}.race-legend{text-align:center;color:var(--muted);font-size:12px;line-height:1.8;margin:12px auto}@media(max-width:600px){.progress-wrap{padding:15px}.progress-bottom{align-items:flex-start;flex-direction:column}}</style>
 </head>
 <body>
 <header><a class="brand" href="#top">🎮 <span>Mini</span> Oyun Dünyası</a><span class="tag">Küçük molalar, büyük eğlence</span></header>
@@ -43,7 +43,7 @@ footer{text-align:center;color:#9289b2;font-size:12px;padding:20px}
 <section class="panel" id="memory"><div class="panel-head"><h2>🧠 Hafıza Kartları</h2><button class="close">Kapat ✕</button></div><div class="status" id="memory-status">Hamle: 0 · Eşleşme: 0/'+pairCount+'</div><div class="memory-grid" id="memory-grid"></div><button class="action" id="memory-reset">Yeniden başlat</button></section>
 <section class="panel" id="quiz"><div class="panel-head"><h2>✨ Mini Bilgi Yarışması</h2><button class="close">Kapat ✕</button></div><div class="status" id="quiz-status">Soru 1/5 · Puan: 0</div><div class="quiz-question" id="quiz-question"></div><div class="answers" id="quiz-answers"></div><p id="quiz-feedback" class="status"></p><button class="action" id="quiz-next" hidden>Sonraki soru →</button></section>
 <section class="panel" id="word"><div class="panel-head"><h2>🔤 Kelimeyi Bul</h2><button class="close">Kapat ✕</button></div><div class="status" id="word-status">İpucunu oku ve kelimeyi bul.</div><div class="word" id="scrambled"></div><p id="word-hint" style="text-align:center;color:var(--muted)"></p><div class="word-row"><input id="word-input" aria-label="Tahminin" placeholder="Kelimeyi yaz"><button class="action" id="word-check">Kontrol et</button></div><p id="word-feedback" class="status" style="text-align:center"></p><div style="text-align:center"><button class="close" id="word-next">Başka kelime</button></div></section>
-<section class="panel" id="race"><div class="panel-head"><h2>🏎️ Altınlı Araba Yarışı</h2><button class="close">Kapat ✕</button></div><div class="status" id="race-status">Altın: 0 · Süre: 60 sn · En iyi: 0</div><div style="display:flex;justify-content:center"><canvas id="race-canvas" width="320" height="440" aria-label="Altın toplama araba yarışı oyun alanı" style="width:min(100%,320px);height:auto;border-radius:16px;border:2px solid #625781;background:#343047;touch-action:none"></canvas></div><div style="display:flex;justify-content:center;gap:14px;margin:14px"><button class="action" id="race-left" aria-label="Sola git">⬅️</button><button class="action" id="race-start">Yeniden başlat</button><button class="action" id="race-right" aria-label="Sağa git">➡️</button></div><p style="text-align:center;color:var(--muted);font-size:13px">Arabanı ok tuşlarıyla veya ekrandaki düğmelerle hareket ettir. Yolda düşen altınları topla! Zorluk arttıkça altınlar daha hızlı düşer.</p></section></section>
+<section class="panel" id="race"><div class="panel-head"><h2>🏎️ Altınlı Araba Yarışı</h2><button class="close">Kapat ✕</button></div><div class="status" id="race-status">Altın: 0 · Süre: 60 sn · En iyi: 0</div><div style="display:flex;justify-content:center"><canvas id="race-canvas" width="320" height="440" aria-label="Altın toplama araba yarışı oyun alanı" style="width:min(100%,320px);height:auto;border-radius:16px;border:2px solid #625781;background:#343047;touch-action:none"></canvas></div><div style="display:flex;justify-content:center;gap:14px;margin:14px"><button class="action" id="race-left" aria-label="Sola git">⬅️</button><button class="action" id="race-start">Yeniden başlat</button><button class="action" id="race-right" aria-label="Sağa git">➡️</button></div><div class="race-garage"><strong>🚘 Garajım</strong><label>Araba rengi <select id="race-color"><option value="#ff76a8">Pembe</option><option value="#7bdff2">Mavi</option><option value="#b2f7a8">Yeşil</option><option value="#ffd166">Sarı</option></select></label><label>Model <select id="race-model"><option value="🏎️">Spor araba</option><option value="🚙">Arazi aracı</option><option value="🚕">Taksi</option></select></label></div><div class="race-legend">🪙 Altın: +1 puan　 🚧 Engel: yarış biter　 🧲 Mıknatıs: altınları çeker　 🛡️ Kalkan: bir çarpışmayı önler</div><p style="text-align:center;color:var(--muted);font-size:13px">Ok tuşlarıyla veya ekrandaki düğmelerle hareket et. Altınları topla, engellerden kaç ve güçlendiricileri yakala!</p></section></section>
 </main><footer>Her oyun yeni bir deneme. İyi eğlenceler! 🌟</footer>
 <script>
 const XP_LEVELS=[0,100,230,390,580,800,1050,1330,1640,1980,2350];
@@ -82,7 +82,7 @@ document.getElementById('word-next').addEventListener('click',newWord);
 
 const raceCanvas=document.getElementById('race-canvas');
 const raceCtx=raceCanvas.getContext('2d');
-let raceLane=1,raceDrops=[],raceScore=0,raceBest=Number(localStorage.getItem('miniGameRaceBest')||0),raceRunning=false,raceFrame=0,raceAnim=0,raceKeys={},raceRewarded=false,raceRoadOffset=0;
+let raceLane=1,raceDrops=[],raceObstacles=[],racePowerups=[],raceScore=0,raceBest=Number(localStorage.getItem('miniGameRaceBest')||0),raceRunning=false,raceFrame=0,raceAnim=0,raceKeys={},raceRewarded=false,raceRoadOffset=0,raceShield=0,raceMagnet=0,raceColor=localStorage.getItem('miniGameRaceColor')||'#ff76a8',raceModel=localStorage.getItem('miniGameRaceModel')||'🏎️';
 const raceLaneX=[78,160,242];
 function drawRace(){
  const w=320,h=440;raceCtx.clearRect(0,0,w,h);
@@ -91,7 +91,7 @@ function drawRace(){
  raceCtx.fillStyle='#e5d8a8';raceCtx.fillRect(20,0,4,h);raceCtx.fillRect(296,0,4,h);
  raceCtx.strokeStyle='#8e86a8';raceCtx.lineWidth=3;raceCtx.setLineDash([24,20]);
  raceCtx.lineDashOffset=-raceRoadOffset;raceCtx.beginPath();raceCtx.moveTo(106,0);raceCtx.lineTo(106,h);raceCtx.moveTo(214,0);raceCtx.lineTo(214,h);raceCtx.stroke();raceCtx.setLineDash([]);
- raceCtx.fillStyle='#ffd166';raceCtx.font='bold 13px Nunito';raceCtx.textAlign='left';raceCtx.fillText('🪙 '+raceScore,12,22);
+ raceCtx.fillStyle='#ffd166';raceCtx.font='bold 13px Nunito';raceCtx.textAlign='left';raceCtx.fillText('🪙 '+raceScore,12,22);raceCtx.fillStyle='#fff';raceCtx.textAlign='right';raceCtx.fillText((raceMagnet?'🧲 '+Math.ceil(raceMagnet/60)+'s ':'')+(raceShield?'🛡️':'') ,308,22);
  raceDrops.forEach(o=>{raceCtx.fillStyle='#ffd166';raceCtx.beginPath();raceCtx.arc(raceLaneX[o.lane],o.y,11,0,Math.PI*2);raceCtx.fill();raceCtx.strokeStyle='#fff0a6';raceCtx.lineWidth=3;raceCtx.stroke();raceCtx.fillStyle='#9c6419';raceCtx.font='bold 13px Nunito';raceCtx.textAlign='center';raceCtx.fillText('$',raceLaneX[o.lane],o.y+5)});
  raceCtx.font='34px serif';raceCtx.textAlign='center';raceCtx.fillText('🏎️',raceLaneX[raceLane],390);
 }
@@ -110,17 +110,17 @@ function raceTick(){
  if(raceFrame>=3600){endRace();return}
  raceAnim=requestAnimationFrame(raceTick);
 }
-function endRace(){
+function endRace(reason='Süre doldu!'){
  raceRunning=false;cancelAnimationFrame(raceAnim);raceBest=Math.max(raceBest,raceScore);localStorage.setItem('miniGameRaceBest',raceBest);
- document.getElementById('race-status').textContent='Yarış bitti! '+raceScore+' altın · En iyi: '+raceBest;
+ document.getElementById('race-status').textContent=reason+' '+raceScore+' altın · En iyi: '+raceBest;
  if(!raceRewarded){raceRewarded=true;if(raceScore>0)addReward(Math.round(raceScore*3*multiplier()),Math.round(raceScore*2*multiplier()),'Yarışta altın topladın!');else document.getElementById('reward-message').textContent='Bir sonraki yarışta altınları yakalamayı dene!'}
  drawRace();
 }
-function startRace(){cancelAnimationFrame(raceAnim);raceLane=1;raceDrops=[];raceScore=0;raceFrame=0;raceRoadOffset=0;raceRewarded=false;raceKeys={};raceRunning=true;document.getElementById('race-status').textContent='Altın: 0 · Süre: 60 sn · En iyi: '+raceBest;drawRace();raceTick()}
+function startRace(){cancelAnimationFrame(raceAnim);raceLane=1;raceDrops=[];raceObstacles=[];racePowerups=[];raceScore=0;raceFrame=0;raceRoadOffset=0;raceShield=0;raceMagnet=0;raceRewarded=false;raceKeys={};raceRunning=true;document.getElementById('race-status').textContent='Altın: 0 · Süre: 60 sn · En iyi: '+raceBest;drawRace();raceTick()}
 function moveRace(d){if(raceRunning){raceLane=Math.max(0,Math.min(2,raceLane+d));drawRace()}}
 document.getElementById('race-left').addEventListener('click',()=>moveRace(-1));
 document.getElementById('race-right').addEventListener('click',()=>moveRace(1));
-document.getElementById('race-start').addEventListener('click',startRace);
+document.getElementById('race-start').addEventListener('click',startRace);\ndocument.getElementById('race-color').value=raceColor;document.getElementById('race-model').value=raceModel;document.getElementById('race-color').addEventListener('change',e=>{raceColor=e.target.value;localStorage.setItem('miniGameRaceColor',raceColor);drawRace()});document.getElementById('race-model').addEventListener('change',e=>{raceModel=e.target.value;localStorage.setItem('miniGameRaceModel',raceModel);drawRace()});
 document.addEventListener('keydown',e=>{if(document.getElementById('race').classList.contains('active')){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!raceKeys[e.key])moveRace(e.key==='ArrowLeft'?-1:1);raceKeys[e.key]=true}}});
 document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')raceKeys[e.key]=false});
 raceCanvas.addEventListener('pointerdown',e=>{if(!raceRunning)return;const rect=raceCanvas.getBoundingClientRect();const x=(e.clientX-rect.left)*raceCanvas.width/rect.width;raceLane=x<raceCanvas.width/3?0:x>raceCanvas.width*2/3?2:1;drawRace()});
