@@ -48,6 +48,32 @@ footer{text-align:center;color:#9289b2;font-size:12px;padding:20px}
 <section class="panel" id="race"><div class="panel-head"><h2>🏎️ Altınlı Araba Yarışı</h2><button class="close">Kapat ✕</button></div><div class="status" id="race-status">Altın: 0 · Süre: 60 sn · En iyi: 0</div><div style="display:flex;justify-content:center"><canvas id="race-canvas" width="320" height="440" aria-label="Altın toplama araba yarışı oyun alanı" style="width:min(100%,320px);height:auto;border-radius:16px;border:2px solid #625781;background:#343047;touch-action:none"></canvas></div><div style="display:flex;justify-content:center;gap:14px;margin:14px"><button class="action" id="race-left" aria-label="Sola git">⬅️</button><button class="action" id="race-start">Yeniden başlat</button><button class="action" id="race-right" aria-label="Sağa git">➡️</button></div><div class="race-garage"><strong>🚘 Garajım</strong><label>Araba rengi <select id="race-color"><option value="#ff76a8">Pembe</option><option value="#7bdff2">Mavi</option><option value="#b2f7a8">Yeşil</option><option value="#ffd166">Sarı</option></select></label><label>Model <select id="race-model"><option value="🏎️">Spor araba</option><option value="🚙">Arazi aracı</option><option value="🚕">Taksi</option></select></label></div><div class="race-legend">🪙 Altın: +1 puan　 🚧 Engel: yarış biter　 🧲 Mıknatıs: altınları çeker　 🛡️ Kalkan: bir çarpışmayı önler</div><p style="text-align:center;color:var(--muted);font-size:13px">Ok tuşlarıyla veya ekrandaki düğmelerle hareket et. Altınları topla, engellerden kaç ve güçlendiricileri yakala!</p></section></section>
 </main><footer>Her oyun yeni bir deneme. İyi eğlenceler! 🌟</footer>
 <script>
+/* Erken oyun açma katmanı: diğer kodlarda hata olsa bile kartların açılmasını sağlar. */
+document.addEventListener('click',function(e){
+ const card=e.target.closest('[data-game]');
+ if(card){
+  e.preventDefault();
+  const id=card.getAttribute('data-game');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+  const panel=document.getElementById(id);
+  if(panel){
+   try{
+    if(id==='memory'&&typeof newMemory==='function')newMemory();
+    if(id==='quiz'&&typeof startQuiz==='function')startQuiz();
+    if(id==='word'&&typeof newWord==='function')newWord();
+    if(id==='race'&&typeof startRace==='function')startRace();
+    if(id==='dressup'&&typeof renderDress==='function')renderDress();
+   }catch(err){console.error('Oyun başlatma hatası:',err);}
+   panel.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  return;
+ }
+ const close=e.target.closest('.close');
+ if(close){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ }
+},true);
+</script>
 const XP_LEVELS=[0,100,230,390,580,800,1050,1330,1640,1980,2350];
 let playerData=JSON.parse(localStorage.getItem('miniGamePlayer')||'{"xp":0,"points":0}');
 function playerLevel(){let n=1;for(let i=1;i<XP_LEVELS.length;i++){if(playerData.xp>=XP_LEVELS[i])n=i+1;else break}return n}
