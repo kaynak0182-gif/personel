@@ -136,10 +136,11 @@ function drawRace(){
 function raceTick(){
  if(!raceRunning)return;
  raceFrame++;raceRoadOffset=(raceRoadOffset+(difficulty()==='easy'?3:difficulty()==='hard'?7:5))%44;
- const spawnRate=difficulty()==='easy'?43:difficulty()==='hard'?23:32;
- if(raceFrame%spawnRate===0)raceDrops.push({lane:Math.floor(Math.random()*3),y:-15,speed:(difficulty()==='easy'?2.5:difficulty()==='hard'?5.2:3.7)+Math.random()*1.1});
- const obstacleRate=difficulty()==='easy'?105:difficulty()==='hard'?58:78;
- if(raceFrame%obstacleRate===0)raceObstacles.push({lane:Math.floor(Math.random()*3),y:-25,kind:Math.random()<.5?'🚧':'🚗',speed:difficulty()==='hard'?5:3.8});
+ const ramp=Math.floor(raceFrame/600);
+ const spawnRate=Math.max(18,(difficulty()==='easy'?43:difficulty()==='hard'?23:32)-ramp*2);
+ if(raceFrame%spawnRate===0)raceDrops.push({lane:Math.floor(Math.random()*3),y:-15,speed:(difficulty()==='easy'?2.5:difficulty()==='hard'?5.2:3.7)+Math.random()*1.1+ramp*.12});
+ const obstacleRate=Math.max(42,(difficulty()==='easy'?105:difficulty()==='hard'?58:78)-ramp*3);
+ if(raceFrame%obstacleRate===0)raceObstacles.push({lane:Math.floor(Math.random()*3),y:-25,kind:Math.random()<.5?'🚧':'🚗',speed:(difficulty()==='hard'?5:3.8)+ramp*.12});
  if(raceFrame%360===0)racePowerups.push({lane:Math.floor(Math.random()*3),y:-20,kind:Math.random()<.5?'🧲':'🛡️',speed:3.2});
  raceDrops.forEach(o=>o.y+=o.speed);raceObstacles.forEach(o=>o.y+=o.speed);racePowerups.forEach(o=>o.y+=o.speed);
  if(raceMagnet>0){raceMagnet--;raceDrops.forEach(o=>{if(Math.abs(o.y-390)<115)o.lane=raceLane})}
@@ -150,7 +151,7 @@ function raceTick(){
  raceObstacles=raceObstacles.filter(o=>o.y<455);
  if(hit){if(raceShield)raceShield=0;else{endRace('Bir engele çarptın!');return}}
  const seconds=Math.max(0,60-Math.floor(raceFrame/60));
- document.getElementById('race-status').textContent='Altın: '+raceScore+' · Süre: '+seconds+' sn · En iyi: '+raceBest;
+ document.getElementById('race-status').textContent='Altın: '+raceScore+' · Süre: '+seconds+' sn · En iyi: '+raceBest+' · Hız seviyesi: '+(1+Math.floor(raceFrame/600));
  drawRace();if(raceFrame>=3600){endRace();return}raceAnim=requestAnimationFrame(raceTick);
 }
 function endRace(reason='Süre doldu!'){
