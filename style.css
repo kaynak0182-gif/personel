@@ -98,7 +98,7 @@ body{background-image:radial-gradient(rgba(116,66,53,.035) .6px,transparent .6px
 .flower-top{animation:flower-drift 6s ease-in-out infinite}
 .flower-bottom{animation:flower-drift 7s ease-in-out infinite reverse}
 @keyframes flower-drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-5px) rotate(7deg)}}
-.timeline-item{opacity:0;transform:translateY(12px);transition:opacity .65s ease,transform .65s ease}
+.timeline-item{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
 .timeline-item.in-view{opacity:1;transform:translateY(0)}
 .timeline-item:nth-child(2){transition-delay:.16s}
 @media(max-width:620px){.journey-timeline{margin-top:28px}.botanical-illustration{width:88%;margin-top:30px}}
