@@ -75,3 +75,31 @@ body{background-image:radial-gradient(rgba(116,66,53,.035) .6px,transparent .6px
   .hero .scroll-cue{order:6;position:static;margin-top:30px}
 }
 
+
+
+/* Botanical portfolio refinement */
+.journey-timeline{position:relative;margin:36px 0 8px;padding:4px 0 4px 30px}
+.journey-timeline:before{content:"";position:absolute;left:7px;top:12px;bottom:18px;width:1px;background:linear-gradient(to bottom,#b58a78,#d9cbbd 78%,transparent)}
+.timeline-item{position:relative;padding:0 0 34px 18px}
+.timeline-item:last-child{padding-bottom:5px}
+.timeline-dot{position:absolute;left:-28px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:1px solid var(--accent);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px #b47b69}
+.timeline-meta{font:600 8px var(--sans);letter-spacing:.17em;color:var(--accent);margin-bottom:8px}
+.timeline-item h3{font:500 21px/1.35 var(--serif);margin:0 0 5px;color:var(--ink)}
+.timeline-item p{font-size:12px;color:var(--muted);margin:0}
+.botanical-illustration{width:min(100%,420px);margin:42px 0 0 auto;opacity:.88;transform-origin:70% 90%;animation:botanical-sway 7s ease-in-out infinite}
+.botanical-illustration svg{display:block;width:100%;height:auto;overflow:visible}
+.botanical-illustration .stem{fill:none;stroke:#8d9b78;stroke-width:2;stroke-linecap:round}
+.botanical-illustration .leaf{fill:#a8b39a;stroke:#879579;stroke-width:1}
+.botanical-illustration .flower-center{fill:#b77b72}
+.botanical-illustration .petal{fill:#c99b9b;stroke:#b77b72;stroke-width:.8;transform-box:fill-box;transform-origin:center;animation:petal-breathe 4s ease-in-out infinite alternate}
+.botanical-illustration .petal:nth-of-type(even){animation-delay:1.2s}
+@keyframes botanical-sway{0%,100%{transform:rotate(-1deg) translateY(0)}50%{transform:rotate(1deg) translateY(-4px)}}
+@keyframes petal-breathe{from{opacity:.78;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+.flower-top{animation:flower-drift 6s ease-in-out infinite}
+.flower-bottom{animation:flower-drift 7s ease-in-out infinite reverse}
+@keyframes flower-drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-5px) rotate(7deg)}}
+.timeline-item{opacity:0;transform:translateY(12px);transition:opacity .65s ease,transform .65s ease}
+.timeline-item.in-view{opacity:1;transform:translateY(0)}
+.timeline-item:nth-child(2){transition-delay:.16s}
+@media(max-width:620px){.journey-timeline{margin-top:28px}.botanical-illustration{width:88%;margin-top:30px}}
+@media(prefers-reduced-motion:reduce){.botanical-illustration,.botanical-illustration .petal,.flower-top,.flower-bottom{animation:none!important}.timeline-item{opacity:1;transform:none;transition:none}}
