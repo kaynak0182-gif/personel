@@ -75,14 +75,3 @@ body{background-image:radial-gradient(rgba(116,66,53,.035) .6px,transparent .6px
   .hero .scroll-cue{order:6;position:static;margin-top:30px}
 }
 
-
-/* Personal digital corner */
-.digital-section{background:rgba(238,230,218,.38)}
-.digital-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
-.digital-card{position:relative;display:flex;flex-direction:column;min-height:205px;padding:25px 24px;background:var(--white);border:1px solid var(--line);text-decoration:none;transition:transform .22s,box-shadow .22s,border-color .22s}
-.digital-card:hover{transform:translateY(-5px);border-color:#c5a394;box-shadow:0 16px 34px rgba(66,45,33,.08)}
-.digital-kicker{font:600 8px var(--sans);letter-spacing:.18em;color:var(--accent)}
-.digital-title{font:500 30px/1.2 var(--serif);margin:23px 0 8px}
-.digital-description{max-width:260px;font-size:11px;line-height:1.8;color:var(--muted)}
-.digital-arrow{position:absolute;right:22px;bottom:18px;color:var(--accent);font-size:17px}
-@media(max-width:620px){.digital-grid{grid-template-columns:1fr}.digital-card{min-height:175px}.digital-title{margin-top:17px}}
