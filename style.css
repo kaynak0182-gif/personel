@@ -103,3 +103,7 @@ body{background-image:radial-gradient(rgba(116,66,53,.035) .6px,transparent .6px
 .timeline-item:nth-child(2){transition-delay:.16s}
 @media(max-width:620px){.journey-timeline{margin-top:28px}.botanical-illustration{width:88%;margin-top:30px}}
 @media(prefers-reduced-motion:reduce){.botanical-illustration,.botanical-illustration .petal,.flower-top,.flower-bottom{animation:none!important}.timeline-item{opacity:1;transform:none;transition:none}}
+
+
+.program-label{display:inline-block;margin-left:7px;padding:3px 8px;border:1px solid #d8c7ba;border-radius:20px;color:var(--accent-dark);font:600 8px var(--sans);letter-spacing:.04em;vertical-align:middle}
+.timeline-item .second-major{margin-top:8px;color:var(--ink)}
