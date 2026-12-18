@@ -49,6 +49,21 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
   });
 }
 
+const timelineItems = document.querySelectorAll(".timeline-item");
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const timelineObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  timelineItems.forEach((item) => timelineObserver.observe(item));
+} else {
+  timelineItems.forEach((item) => item.classList.add("in-view"));
+}
+
 const pdfButton = document.getElementById("download-pdf");
 if (pdfButton) {
   pdfButton.addEventListener("click", () => window.print());
